@@ -1,0 +1,44 @@
+<!doctype html><meta charset="utf-8">
+<title>Smart Lights Control</title>
+<style>
+  body{font-family:system-ui,Arial;padding:16px}
+  .card{border:1px solid #ddd;border-radius:12px;padding:12px;margin:10px 0}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+  .h{font-weight:700;margin-bottom:6px}
+</style>
+<h1>Smart Lights</h1>
+<div id="list">Loading...</div>
+<script>
+const API = 'http://localhost:3000/api/lights';
+
+async function load(){
+  try{
+    const lights = await (await fetch(API)).json();
+    document.getElementById('list').innerHTML = lights.map(l=>`
+      <div class="card">
+        <div class="h">${l.name||l.deviceId} — ${l.room||'-'}</div>
+        <div class="row">
+          <label>On <input type="checkbox" ${l.on?'checked':''}
+             onchange="upd('${l.deviceId}',{on:this.checked})"></label>
+          <label>Brightness <input type="range" min="0" max="100" value="${l.brightness||0}"
+             oninput="upd('${l.deviceId}',{brightness:this.valueAsNumber})"></label>
+          <label>ColorTemp(K) <input type="range" min="2700" max="6500" step="100" value="${l.colorTemp||4000}"
+             oninput="upd('${l.deviceId}',{colorTemp:this.valueAsNumber})"></label>
+        </div>
+      </div>`).join('') || 'No lights yet';
+  }catch(e){
+    document.getElementById('list').textContent = 'Failed to load: '+e;
+  }
+}
+
+async function upd(id, patch){
+  await fetch(`${API}/${id}/state`,{
+    method:'PATCH',
+    headers:{'Content-Type':'application/json'},
+    body: JSON.stringify(patch)
+  });
+}
+
+load();
+setInterval(load, 2000); // 简单轮询刷新
+</script>

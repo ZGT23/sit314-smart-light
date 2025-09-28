@@ -1,0 +1,104 @@
+[
+  {
+    "id": "light-001",
+    "type": "inject",
+    "z": "flow1",
+    "name": "Light 001 Status",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "5",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"on\":true,\"brightness\":75,\"colorTemp\":4000}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 100,
+    "wires": [
+      [
+        "mqtt-out-001"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt-out-001",
+    "type": "mqtt out",
+    "z": "flow1",
+    "name": "Publish Light 001",
+    "topic": "smarthome/lights/light-001/state",
+    "qos": "0",
+    "retain": "false",
+    "broker": "broker-config",
+    "x": 400,
+    "y": 100,
+    "wires": []
+  },
+  {
+    "id": "light-002",
+    "type": "inject",
+    "z": "flow1",
+    "name": "Light 002 Status",
+    "props": [
+      {
+        "p": "payload"
+      }
+    ],
+    "repeat": "7",
+    "crontab": "",
+    "once": false,
+    "onceDelay": 0.1,
+    "topic": "",
+    "payload": "{\"on\":false,\"brightness\":0,\"colorTemp\":3000}",
+    "payloadType": "json",
+    "x": 150,
+    "y": 200,
+    "wires": [
+      [
+        "mqtt-out-002"
+      ]
+    ]
+  },
+  {
+    "id": "mqtt-out-002",
+    "type": "mqtt out",
+    "z": "flow1",
+    "name": "Publish Light 002",
+    "topic": "smarthome/lights/light-002/state",
+    "qos": "0",
+    "retain": "false",
+    "broker": "broker-config",
+    "x": 400,
+    "y": 200,
+    "wires": []
+  },
+  {
+    "id": "broker-config",
+    "type": "mqtt-broker",
+    "name": "MQTT Broker",
+    "broker": "test.mosquitto.org",
+    "port": "1883",
+    "clientid": "",
+    "autoConnect": true,
+    "usetls": false,
+    "protocolVersion": "4",
+    "keepalive": "60",
+    "cleansession": true,
+    "birthTopic": "",
+    "birthQos": "0",
+    "birthPayload": "",
+    "birthMsg": {},
+    "closeTopic": "",
+    "closeQos": "0",
+    "closePayload": "",
+    "closeMsg": {},
+    "willTopic": "",
+    "willQos": "0",
+    "willPayload": "",
+    "willMsg": {},
+    "sessionExpiry": ""
+  }
+]

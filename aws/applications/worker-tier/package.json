@@ -1,0 +1,23 @@
+{
+  "name": "sit314-smart-light-worker",
+  "version": "1.0.0",
+  "description": "SIT314 Smart Light System - Worker Tier",
+  "main": "worker.js",
+  "scripts": {
+    "start": "node worker.js",
+    "dev": "nodemon worker.js",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "keywords": ["aws", "elastic-beanstalk", "sqs", "microservices"],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "aws-sdk": "^2.1490.0",
+    "mongoose": "^8.18.0",
+    "dotenv": "^17.2.2"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "npm": ">=8.0.0"
+  }
+}
